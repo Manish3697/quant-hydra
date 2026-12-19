@@ -1,0 +1,152 @@
+##############################################################################
+#  Quant Hydra — Platform Configuration
+#  Delta Exchange India — Public Markets
+##############################################################################
+
+platform:
+  name: "Quant Hydra"
+  version: "0.1.0"
+  environment: "paper"          # paper | live
+
+# ---------------------------------------------------------------------------
+# Exchange
+# ---------------------------------------------------------------------------
+exchange:
+  name: "Delta Exchange India"
+  rest_base_url: "https://api.india.delta.exchange"
+  ws_url: "wss://socket.india.delta.exchange"
+  api_version: "v2"
+
+# ---------------------------------------------------------------------------
+# Instruments
+# ---------------------------------------------------------------------------
+symbols:
+  primary: "ETHUSD"
+  all:
+    - symbol: "ETHUSD"
+      product_id: 3136
+      contract_size: 0.01
+      max_leverage: 200
+      maint_margin_rate: 0.0025
+      enabled: true
+    - symbol: "BTCUSD"
+      product_id: 27
+      contract_size: 0.001
+      max_leverage: 200
+      maint_margin_rate: 0.0025
+      enabled: true
+    - symbol: "XAUTUSD"
+      product_id: 1
+      contract_size: 0.001
+      max_leverage: 100
+      maint_margin_rate: 0.005
+      enabled: true
+    - symbol: "SOLUSD"
+      product_id: 65
+      contract_size: 1.0
+      max_leverage: 100
+      maint_margin_rate: 0.005
+      enabled: true
+    - symbol: "ZECUSD"
+      product_id: 68
+      contract_size: 0.1
+      max_leverage: 100
+      maint_margin_rate: 0.005
+      enabled: true
+    - symbol: "XRPUSD"
+      product_id: 66
+      contract_size: 1.0
+      max_leverage: 100
+      maint_margin_rate: 0.005
+      enabled: true
+
+# ---------------------------------------------------------------------------
+# Data Collection
+# ---------------------------------------------------------------------------
+data:
+  resolutions:
+    - "1m"
+    - "5m"
+    - "15m"
+    - "1h"
+    - "4h"
+    - "1d"
+  default_resolution: "15m"
+  history_days: 30
+  parquet_dir: "data"
+  sqlite_db: "data/quant_hydra.db"
+  ws_reconnect_max_delay_s: 60
+  ws_reconnect_base_delay_s: 1
+  coinglass_base_url: "https://open-api-v4.coinglass.com"
+
+# ---------------------------------------------------------------------------
+# Fees
+# ---------------------------------------------------------------------------
+fees:
+  maker: 0.0002       # 0.02 %
+  taker: 0.0005       # 0.05 %
+  gst_rate: 0.18      # 18 % GST on trading fees
+  usd_to_inr: 85.0
+
+# ---------------------------------------------------------------------------
+# Strategy (Phase 2 + Multi-Strategy Suite)
+# ---------------------------------------------------------------------------
+strategy:
+  active: "rp-strategy"
+  trend_liquidity_sweep:
+    adx_min: 18.0
+    sweep_lookback: 3
+    atr_sl_mult: 1.5
+    rr_ratio: 2.5
+    default_contracts: 1
+    max_risk_usd_per_trade: 50.0
+    cooldown_bars: 3
+  rp_strategy:
+    orb_bars: 4               # 4 x 15m = 60 min Opening Range
+    ist_focus_hour: 14        # Post 14:00 IST (2:00 PM IST) active window
+    rr_ratio: 2.5
+    atr_sl_mult: 1.5
+    volume_spike_mult: 1.15
+    cooldown_bars: 4
+  brad_goh_structure:
+    swing_lookback: 5
+    rr_ratio: 2.5
+    atr_sl_mult: 1.5
+    cooldown_bars: 4
+  session_orb:
+    orb_bars: 4
+    rr_ratio: 2.0
+    atr_sl_mult: 1.5
+    cooldown_bars: 4
+
+# ---------------------------------------------------------------------------
+# Risk Gatekeeper (Phase 4)
+# ---------------------------------------------------------------------------
+risk:
+  paper_initial_capital: 10000.0
+  max_risk_per_trade_pct: 1.0
+  daily_max_loss_pct: 3.0
+  max_open_positions: 3
+  min_rr_ratio: 0.0
+  max_position_usd: 10000
+  max_drawdown_pct: 0.05
+  max_daily_loss_usd: 500
+  max_open_orders: 10
+
+# ---------------------------------------------------------------------------
+# API Server
+# ---------------------------------------------------------------------------
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  cors_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+# ---------------------------------------------------------------------------
+# Logging
+# ---------------------------------------------------------------------------
+logging:
+  level: "INFO"
+  log_dir: "logs"
