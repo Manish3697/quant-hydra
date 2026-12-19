@@ -182,10 +182,10 @@ def generate_assets() -> None:
 
 
 if __name__ == "__main__":
+    import sys
+
     generate_assets()
-    # Save temporary visual inspection preview into artifact scratch
-    scratch_png = Path(
-        r"C:\Users\itzma\.gemini\antigravity\brain\ccb106c1-67e6-4411-bf76-bec9d6da361b\scratch\dragon_preview.png"
-    )
-    scratch_png.parent.mkdir(parents=True, exist_ok=True)
-    render_dragon_png(256, light_badge=True).save(scratch_png, format="PNG")
+    if "--preview" in sys.argv:
+        preview_png = Path(__file__).resolve().parent.parent / "docs" / "assets" / "dragon_preview.png"
+        preview_png.parent.mkdir(parents=True, exist_ok=True)
+        render_dragon_png(256, light_badge=True).save(preview_png, format="PNG")

@@ -1,8 +1,8 @@
 # Quant Hydra — Agent Handoff Document
 
 **Generated:** 2026-11-30T19:32:00+05:30  
-**Workspace Root:** `C:\Users\itzma\Downloads\Quant-Hydra`  
-**VCS Status:** Not a Git repository (`.git` does not exist; changes reside directly on disk).
+**Workspace Root:** `.` (Quant Hydra repository root)  
+**VCS Status:** Git initialized (`main` branch).
 
 ---
 
